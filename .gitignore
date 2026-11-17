@@ -2,3 +2,10 @@
 .tmp.driveupload/
 resendapi*.txt
 .tmp-*.txt
+
+# Bản sao lưu cục bộ trước khi sửa file lớn — chỉ ở máy, không commit
+_BACKUP/
+*_backup_*
+
+# Cấu hình Claude Code riêng máy
+.claude/settings.local.json
