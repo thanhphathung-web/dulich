@@ -130,10 +130,14 @@ function renderChats(){
 function summ(r){
   const o=r.result||{}, i=r.input||{}
   if(r.event==='submit'){
+    if(r.tool==='tuvi'&&i.sub==='laso') return `<b>Lá số 12 cung</b> · Mệnh ${esc(o.menh||'')} · ${esc(o.cuc||'')} · Thân cư ${esc(o.than_cu||'')} · giờ ${esc(o.gio||'')}${i.place?' · '+esc(i.place):''}`
+    if(r.tool==='tuvi'&&i.sub==='battu') return `<b>Bát tự</b> · ${esc(o.tu_tru||'')} · nhật chủ ${esc(o.nhat_chu||'')} (thân ${esc(o.than||'')}) · dụng ${esc(o.dung_than||'')}`
+    if(r.tool==='tuvi'&&i.sub==='chiemtinh') return `<b>Chiêm tinh</b> · Mặt Trời ${esc(o.mat_troi||'')} · Mặt Trăng ${esc(o.mat_trang||'')}${o.cung_moc?' · Cung Mọc '+esc(o.cung_moc):''}${i.place?' · '+esc(i.place):''}`
     if(r.tool==='tuvi') return `${o.canchi||''} · ${o.napam||''} · cung ${o.cung_phi||''} · sao ${o.sao||''} · năm ${i.year||''}: ${o.sao_nam||'?'}/5${o.tam_tai?' · Tam Tai':''}${o.kim_lau?' · Kim Lâu':''}`
     if(r.tool==='thansohoc') return `Số chủ đạo ${o.chu_dao} · biểu đạt ${o.bieu_dat} · linh hồn ${o.linh_hon} · năm CN ${o.nam_ca_nhan}`
     if(r.tool==='tuongso') return `Tài ${o.tai}/5 · Tình ${o.tinh}/5 · Nghiệp ${o.nghiep}/5<br><small>${esc((i.features||[]).join('; '))}</small>`
   }
+  if(r.event==='tab'&&i.sub) return 'Mục: '+esc({laso:'Lá số 12 cung',battu:'Bát tự',han:'Sao hạn năm',chiemtinh:'Chiêm tinh',notruoi:'Nốt ruồi',face:'Tướng mặt',hand:'Bàn tay',mole:'Nốt ruồi'}[i.sub]||i.sub)
   if(r.event==='cta') return 'Bấm: '+esc(i.cta||'')
   if(r.event==='view') return esc(r.referrer?('từ '+r.referrer):'vào trực tiếp')+(i.utm?' · '+esc(i.utm):'')
   return ''
